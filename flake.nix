@@ -8,7 +8,14 @@
     flake-utils.lib.eachDefaultSystem (system:
       let
         pkgs = import nixpkgs { inherit system; };
-        buildGoModule = pkgs.buildGoModule.override { go = pkgs.go_1_27; };
+        go = pkgs.go_1_27.overrideAttrs (o: rec {
+          version = "1.27.4";
+          src = pkgs.fetchurl {
+            url = "https://go.dev/dl/go${version}.src.tar.gz";
+            hash = "sha256-c8+4VxrsDAEXdofbhxY9Rqog6XeWcncokaoXZU2aYJk=";
+          };
+        });
+        buildGoModule = pkgs.buildGoModule.override { inherit go; };
         frontend = pkgs.buildNpmPackage {
           pname = "grid-frontend";
           version = "0.1.0";
@@ -37,7 +44,7 @@
           '';
         };
         devShells.default = pkgs.mkShell {
-          packages = with pkgs; [ go_1_27 gopls gotools air git nodejs_24 chromium gitleaks ];
+          packages = with pkgs; [ go gopls gotools air git nodejs_24 chromium gitleaks ];
           BROWSER_EXECUTABLE = "${pkgs.chromium}/bin/chromium";
         };
       });

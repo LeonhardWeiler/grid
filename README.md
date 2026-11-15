@@ -13,7 +13,7 @@ go run .        # backend on 127.0.0.1:4000
 npm run dev     # Vite on localhost:5173; proxies /ws
 ```
 
-Use two terminals. The supported toolchain is pinned in `flake.lock`: Go 1.27.3,
+Use two terminals. The supported toolchain is pinned by the flake: Go 1.27.4,
 Node 24 and Chromium. Dependencies use `go.sum` and `package-lock.json`.
 
 ```sh
