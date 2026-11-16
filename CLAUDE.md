@@ -1,7 +1,7 @@
 # Grid contributor guide
 
 Read `README.md` for current development, deployment, recovery and checks, and
-`AGENT/protocol.md` for the shared protocol and locking contract.
+`docs/protocol.md` for the shared protocol and locking contract.
 
 - Use `nix develop`, `npm ci --ignore-scripts`, `go run .` and `npm run dev`.
 - Run `nix build -L` and `nix develop -c npm run test:browser` for release changes.
@@ -10,4 +10,3 @@ Read `README.md` for current development, deployment, recovery and checks, and
 - Edit shared grid/palette constants in `internal/protocol/config.json`.
 - Change both endpoints together when changing protocol or snapshot invariants.
 - Production state and credentials are outside Git and immutable packages.
-- The project report tracks audit findings; do not revive obsolete TODO lists.

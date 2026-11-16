@@ -2,7 +2,6 @@
 
 A shared 512 × 512 pixel canvas, live at [grid.coprime.tech](https://grid.coprime.tech).
 Go, coder/websocket and framework-free TypeScript keep the application small.
-The [project report](AGENT/project-health-report.html) records the audit and its implementation.
 
 ## Development and checks
 
@@ -48,7 +47,7 @@ the selection and are never retried automatically.
 protocol version, canvas size and palette for both languages. The server owns
 state. A new connection always receives a validated full snapshot; live events
 and recovery deltas have contiguous increasing versions. See
-[the protocol contract](AGENT/protocol.md). Rendering uses one incremental raster,
+[the protocol contract](docs/protocol.md). Rendering uses one incremental raster,
 shared with the minimap, and stops scheduling frames while idle.
 
 Every accepted write is durably journaled before broadcast. Browser IDs have a
