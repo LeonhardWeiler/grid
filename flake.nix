@@ -9,10 +9,10 @@
       let
         pkgs = import nixpkgs { inherit system; };
         go = pkgs.go_1_27.overrideAttrs (o: rec {
-          version = "1.27.4";
+          version = "1.27.5";
           src = pkgs.fetchurl {
             url = "https://go.dev/dl/go${version}.src.tar.gz";
-            hash = "sha256-c8+4VxrsDAEXdofbhxY9Rqog6XeWcncokaoXZU2aYJk=";
+            hash = "sha256-cri6xmlmaxpycG8HA7q/iTbzFhg6/UzcR5rbKlmzR3k=";
           };
         });
         buildGoModule = pkgs.buildGoModule.override { inherit go; };
