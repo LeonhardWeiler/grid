@@ -21,7 +21,7 @@
           version = "0.1.0";
           src = ./.;
           nodejs = pkgs.nodejs_24;
-          npmDepsHash = "sha256-imqPsnwrXJ9FZ/gyKTy5xrFTuqXGb8HIS50hAEpyuYc=";
+          npmDepsHash = "sha256-9r0Pb7G2lBNsEMvufXkSZ4NBXzQmYe6UPRmANc1EwZo=";
           preBuild = "npm test && npm exec tsc -- --noEmit";
           installPhase = "cp -r public/dist $out";
         };
